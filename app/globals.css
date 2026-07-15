@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Manrope", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis takes over smooth scrolling */
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Visible keyboard focus, everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #C8A96A;
+  outline-offset: 3px;
+}
+
+/* Hide default cursor on desktop only, where the custom cursor takes over */
+@media (hover: hover) and (pointer: fine) {
+  .cursor-none-desktop {
+    cursor: none;
+  }
+}
+
+/* react-day-picker — restyled to match the gold/forest palette */
+.rdp {
+  --rdp-cell-size: 38px;
+  --rdp-accent-color: #1F3A2E;
+  --rdp-background-color: #D9D5CF;
+  margin: 0;
+}
+.rdp-months {
+  font-family: var(--font-body);
+}
+.rdp-caption_label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #1F3A2E;
+}
+.rdp-day_selected,
+.rdp-day_selected:hover {
+  background-color: #C8A96A !important;
+  color: #111111 !important;
+}
+.rdp-day_range_middle {
+  background-color: rgba(31, 58, 46, 0.12) !important;
+  color: #111111 !important;
+}
+.rdp-day_disabled {
+  color: #A6863F !important;
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+.rdp-nav_button:hover {
+  background-color: rgba(31, 58, 46, 0.08);
+}
+
+/* Thin hairline divider used under eyebrows */
+.hairline {
+  width: 44px;
+  height: 1px;
+  background-color: #C8A96A;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
